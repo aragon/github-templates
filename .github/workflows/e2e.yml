@@ -34,6 +34,13 @@ on:
         required: false
         type: string
         default: smoke
+      ref:
+        description: |
+          Branch, tag or SHA whose tests run; empty = the commit of the calling run. A scheduled
+          run against production passes the deployed tag, so the tests match the deployed code.
+        required: false
+        type: string
+        default: ""
       working-directory:
         description: "Directory holding the e2e setup (monorepo: 'apps/app'); '.' = single-package repo"
         required: false
@@ -172,6 +179,8 @@ jobs:
     steps:
       - name: Setup
         uses: aragon/github-templates/steps/setup@v1
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Resolve 1Password secrets
         id: op

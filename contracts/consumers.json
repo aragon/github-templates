@@ -360,6 +360,47 @@
         },
         {
             "repo": "aragon/app",
+            "workflowFile": ".github/workflows/app-nightly.yml",
+            "calls": "e2e.yml",
+            "inputs": [
+                "artifact-viewer-host",
+                "deployment-url",
+                "env-secret-refs",
+                "environment",
+                "extra-cache-key-files",
+                "extra-cache-path",
+                "mode",
+                "pre-test-command",
+                "ref",
+                "timeout-minutes",
+                "use-xvfb",
+                "working-directory"
+            ],
+            "secrets": [
+                "OP_SERVICE_ACCOUNT_TOKEN"
+            ]
+        },
+        {
+            "repo": "aragon/app",
+            "workflowFile": ".github/workflows/app-nightly.yml",
+            "calls": "notify.yml",
+            "inputs": [
+                "env",
+                "kind",
+                "op-slack-bot-token-path",
+                "op-slack-channel-id-path",
+                "report-url",
+                "result",
+                "subject",
+                "suite",
+                "summary"
+            ],
+            "secrets": [
+                "OP_SERVICE_ACCOUNT_TOKEN"
+            ]
+        },
+        {
+            "repo": "aragon/app",
             "workflowFile": ".github/workflows/app-staging.yml",
             "calls": "e2e.yml",
             "inputs": [
