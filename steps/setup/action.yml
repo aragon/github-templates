@@ -111,10 +111,6 @@ runs:
       with:
         run_install: false
 
-    - name: Enable corepack
-      shell: bash
-      run: corepack enable
-
     # The version file wins over node-version: the explicit input, else the repository's .nvmrc.
     - name: Resolve the Node version file
       id: node-version-file
